@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geek Girls</title>
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 200vh; /* só para ter rolagem e testar */
+      background: #ececec;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Container principal fixo */
+    .container {
+      width: 400px;
+      height: 320px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 7px;
+
+      position: fixed;       /* fixo na tela */
+      top: 50%;              /* centralizado */
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1000;         /* sempre por cima */
+    }
+
+    /* Carrossel */
+    .carrossel {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .carrossel-imagens {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carrossel-imagens img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* Indicadores (bolinhas) */
+    .indicadores {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .indicador {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #bbb;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .indicador.ativo {
+      background: #333;
+    }
+    @media(max-width: 758px){
+            body{ font-size: 28px; padding-top: 50px;}
+            button{ font-size: 16px; padding: 18px;}
+            .container{width: 80%;}
+        }
+
+  </style>
+
+</head>
+
+<body>
+    <header>
+        <h1>Geek Girls</h1>
+    </header>
+    <div class="container">
+      <div class="carrossel">
+        <div class="carrossel-imagens">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb0ZObQZ9e6txYcR3ayaiQHCW2xf91QWowQg&s" alt="Imagem 1">
+        <img src="https://jaeplay.com.br/wp-content/uploads/2025/06/YqkBRMJ35SDTcdJTDucrFa.jpg" alt="Imagem 2">
+        <img src="https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/dd57/live/574204e0-8406-11f0-bd2b-c9a8fb561af5.jpg.webp" alt="Imagem 3">
+        <img src="https://i.pinimg.com/736x/3d/91/54/3d91549c8e485ee0c150e4104708821c.jpg" alt="Imagem 4">
+        <img src="https://i.pinimg.com/736x/cb/00/25/cb002569a3e694d6002d7d2f369ef0d7.jpg" alt="Imagem 5">
+
+        
+    </div>
+  </div>
+    <div class="indicadores"></div>
+</div>
+
+    <script>
+    const carrossel = document.querySelector(".carrossel-imagens");
+    const imagens = document.querySelectorAll(".carrossel-imagens img");
+    const indicadoresContainer = document.querySelector(".indicadores");
+    let index = 0;
+
+    function mostrarImagem() {
+      carrossel.style.transform = `translateX(${-index * 100}%)`;
+    }
+
+    function avancar() {
+      index = (index + 1) % imagens.length;
+      mostrarImagem();
+    }
+
+    // Troca de imagem a cada 3 segundos (3000ms)
+    setInterval(avancar, 3000);
+  </script>
+
+    
+</body>
+</html>
