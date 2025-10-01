@@ -5,89 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geek Girls</title>
     <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      height: 200vh; /* só para ter rolagem e testar */
-      background: #ececec;
-      font-family: Arial, sans-serif;
-    }
-
-    /* Container principal fixo */
-    .container {
-      width: 400px;
-      height: 320px;
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 7px;
-
-      position: fixed;       /* fixo na tela */
-      top: 50%;              /* centralizado */
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 1000;         /* sempre por cima */
-    }
-
-    /* Carrossel */
-    .carrossel {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      border-radius: 10px;
-      position: relative;
-    }
-
-    .carrossel-imagens {
-      display: flex;
-      transition: transform 0.5s ease-in-out;
-      width: 100%;
-      height: 100%;
-    }
-
-    .carrossel-imagens img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    /* Indicadores (bolinhas) */
-    .indicadores {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .indicador {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #bbb;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-
-    .indicador.ativo {
-      background: #333;
-    }
-    @media(max-width: 758px){
+        .container{
+            width: 190px;
+            height: 140px;
+            padding: none;
+            border: 10px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0,0 ,0, 0.1);
+            text-align: center;
+            margin: 20px;
+            transition: tranform 0.3s ease; box-shadow: 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .container:hover {
+            transform: scale(1.1);
+            box-shadow: 4px 4px 12px rgba(0,0 ,0, 0.2);
+        }
+        .container img {
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .texto-hover {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 8px 5px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+       }
+       .container:hover .texto-hover {
+      opacity: 1;
+       }
+         @media(max-width: 758px){
             body{ font-size: 28px; padding-top: 50px;}
             button{ font-size: 16px; padding: 18px;}
             .container{width: 80%;}
         }
 
-  </style>
-
+    </style>
 </head>
 
 <body>
@@ -95,39 +59,113 @@
         <h1>Geek Girls</h1>
     </header>
     <div class="container">
-      <div class="carrossel">
-        <div class="carrossel-imagens">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb0ZObQZ9e6txYcR3ayaiQHCW2xf91QWowQg&s" alt="Imagem 1">
-        <img src="https://jaeplay.com.br/wp-content/uploads/2025/06/YqkBRMJ35SDTcdJTDucrFa.jpg" alt="Imagem 2">
-        <img src="https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/dd57/live/574204e0-8406-11f0-bd2b-c9a8fb561af5.jpg.webp" alt="Imagem 3">
-        <img src="https://i.pinimg.com/736x/3d/91/54/3d91549c8e485ee0c150e4104708821c.jpg" alt="Imagem 4">
-        <img src="https://i.pinimg.com/736x/cb/00/25/cb002569a3e694d6002d7d2f369ef0d7.jpg" alt="Imagem 5">
+            <a href="anime.html" >
+                <img src="https://i.pinimg.com/736x/68/77/99/687799403c4e2893ab43be2008471b27.jpg" alt="imagem 1" width="150">
+            <div class="texto-hover">Clique para ver mais sobres os Animes</div>
+            </a>
+    </div>   
 
-        
+    <div class="carrossel-container">
+    <div class="carrossel">
+      <div class="carrossel-imagens">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb0ZObQZ9e6txYcR3ayaiQHCW2xf91QWowQg&s" alt="Imagem 1" />
+        <img src="https://jaeplay.com.br/wp-content/uploads/2025/06/YqkBRMJ35SDTcdJTDucrFa.jpg" alt="Imagem 2" />
+        <img src="https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/dd57/live/574204e0-8406-11f0-bd2b-c9a8fb561af5.jpg.webp" alt="Imagem 3" />
+        <img src="https://i.pinimg.com/736x/3d/91/54/3d91549c8e485ee0c150e4104708821c.jpg" alt="Imagem 4" />
+        <img src="https://i.pinimg.com/736x/cb/00/25/cb002569a3e694d6002d7d369ef0d7.jpg" alt="Imagem 5" />
+      </div>
+      <!-- CARROSSEL FIXO -->
+  <div class="carrossel-container">
+    <div class="carrossel">
+      <div class="carrossel-imagens">
+        <!-- Imagens do carrossel lado a lado -->
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb0ZObQZ9e6txYcR3ayaiQHCW2xf91QWowQg&s" alt="Imagem 1" />
+        <img src="https://jaeplay.com.br/wp-content/uploads/2025/06/YqkBRMJ35SDTcdJTDucrFa.jpg" alt="Imagem 2" />
+        <img src="https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/dd57/live/574204e0-8406-11f0-bd2b-c9a8fb561af5.jpg.webp" alt="Imagem 3" />
+        <img src="https://i.pinimg.com/736x/3d/91/54/3d91549c8e485ee0c150e4104708821c.jpg" alt="Imagem 4" />
+        <img src="https://i.pinimg.com/736x/cb/00/25/cb002569a3e694d6002d7d369ef0d7.jpg" alt="Imagem 5" />
+      </div>
     </div>
-  </div>
+    <!-- Container para as bolinhas indicadores -->
     <div class="indicadores"></div>
-</div>
+  </div>
 
-    <script>
+  <script>
+    // Pega os elementos necessários do carrossel
     const carrossel = document.querySelector(".carrossel-imagens");
     const imagens = document.querySelectorAll(".carrossel-imagens img");
     const indicadoresContainer = document.querySelector(".indicadores");
-    let index = 0;
+    let index = 0; // índice da imagem atual
+    let intervalo; // variavel para controlar o intervalo
 
+    // Cria as bolinhas indicadores conforme número de imagens
+    imagens.forEach((_, i) => {
+      const bolinha = document.createElement("div"); // cria um div para bolinha
+      bolinha.classList.add("indicador");
+      if (i === 0) bolinha.classList.add("ativo"); // primeira bolinha ativa no começo
+
+      // Ao clicar numa bolinha, muda para a imagem correspondente
+      bolinha.addEventListener("click", () => {
+        index = i; // atualiza índice
+        mostrarImagem(); // atualiza o carrossel
+        resetarIntervalo(); // reinicia o intervalo automático
+      });
+
+      // Adiciona bolinha no container de indicadores
+      indicadoresContainer.appendChild(bolinha);
+    });
+
+    // Seleciona todas as bolinhas depois de criadas
+    const indicadores = document.querySelectorAll(".indicador");
+
+    // Função que mostra a imagem atual no carrossel e atualiza as bolinhas
     function mostrarImagem() {
-      carrossel.style.transform = `translateX(${-index * 100}%)`;
+      carrossel.style.transform = `translateX(${-index * 100}%)`; // desloca a linha de imagens
+      indicadores.forEach((bolinha, i) => {
+        bolinha.classList.toggle("ativo", i === index); // ativa só a bolinha da imagem atual
+      });
     }
 
+    // Função que avança uma imagem no carrossel
     function avancar() {
-      index = (index + 1) % imagens.length;
-      mostrarImagem();
+      if (index === imagens.length - 1) {
+        // Se estiver na última imagem...
+
+        // Remove transição para fazer o "pulo" instantâneo
+        carrossel.style.transition = 'none';
+
+        index = 0; // volta para a primeira imagem
+
+        // Move o carrossel para a posição inicial sem animação
+        carrossel.style.transform = `translateX(0%)`;
+
+        // Atualiza as bolinhas para refletir a mudança
+        indicadores.forEach((bolinha, i) => {
+          bolinha.classList.toggle("ativo", i === index);
+        });
+
+        // Força o navegador a "recalcular" o estilo para aplicar a transição de novo
+        carrossel.offsetHeight; // leitura que força o reflow
+
+        // Restaura a transição para o próximo movimento animado
+        setTimeout(() => {
+          carrossel.style.transition = 'transform 0.5s ease-in-out';
+        }, 20);
+      } else {
+        // Caso não esteja na última imagem, só avança normalmente
+        index++;
+        mostrarImagem();
+      }
     }
 
-    // Troca de imagem a cada 3 segundos (3000ms)
-    setInterval(avancar, 3000);
-  </script>
+    // Função para resetar o intervalo automático, útil para reiniciar o timer após clique
+    function resetarIntervalo() {
+      clearInterval(intervalo);
+      intervalo = setInterval(avancar, 3000);
+    }
 
-    
+    // Começa o carrossel automático trocando de imagem a cada 3 segundos
+    intervalo = setInterval(avancar, 3000);
+  </script  
 </body>
 </html>
