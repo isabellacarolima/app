@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geek Girls</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  header {
+    margin: 20px 0;
+  }
+        .wrapper{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: 40 auto;
+            text-align: center;
+        }
+        /*container cardes*/
+        .card{
+            width: 190px;
+            height: 140px;
+            padding: none;
+            border: 10px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0,0 ,0, 0.1);
+            text-align: center;
+            margin: 20px;
+            transition: tranform 0.3s ease; box-shadow: 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            
+            
+        }
+        .card:hover {
+            transform: scale(1.1);
+            box-shadow: 4px 4px 12px rgba(0,0 ,0, 0.2);
+        }
+        .card img {
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .texto-hover {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 8px 5px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+       }
+       .card:hover .texto-hover {
+      opacity: 1;
+       }
+     /*container carrosel*/
+       .carousel-container {
+    max-width: 500px;
+    margin: 20px auto; /* centraliza na página */
+    padding: 10px;
+    background-color: #f2f2f2;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  /* Wrapper do carrossel */
+  .carrossel-wrapper {
+    width: 100%;      /* ocupa toda a largura do container */
+    height: 180px;    /* altura do carrossel */
+    overflow: hidden; /* esconde o excesso */
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    justify-content: center; /* centraliza horizontalmente */
+    align-items: center;     /* centraliza verticalmente */
+  }
+
+  /* Linha de imagens */
+  .carrossel {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  .carrossel img {
+    width: 100%;    /* cada imagem ocupa toda a largura do wrapper */
+    height: 100%;
+    object-fit: cover;       /* mantém proporção e preenche */
+    border-radius: 8px;
+  }
+
+         @media(max-width: 758px){
+            body{ font-size: 28px; padding-top: 50px;}
+            button{ font-size: 16px; padding: 18px;}
+            .container{width: 80%;}
+        }
+
+    </style>
+</head>
+
+<body>
+   <!----carrosel---->
+   <div class="container">
+   <div class="carrossel-wrapper">
+    <div class="carrossel">
+        <img src="https://i.pinimg.com/736x/be/ae/fb/beaefb3e490d3ccf6d50c09ba40ebea3.jpg">
+        <img src="https://i.pinimg.com/736x/c9/9d/ee/c99dee46e3f226231506eb0a9cec054d.jpg">
+        <img src="https://i.pinimg.com/736x/ae/7f/23/ae7f238805257d237b38b2d9a63bb44e.jpg">
+        <img src="https://i.pinimg.com/736x/52/a6/71/52a6712bbd8cd603753762837973a850.jpg">
+
+    </div>
+</div>
+</div>
+
+<!----cards-->
+    <header>
+        <h1>Geek Girls</h1>    
+</header>
+    
+<div class="wrapper">
+    <div class="card">
+            <a href="anime.html" >
+                <img src="https://i.pinimg.com/736x/68/77/99/687799403c4e2893ab43be2008471b27.jpg" alt="imagem 1" width="150">
+            <div class="texto-hover">Animes e suas protagonistas</div>
+            </a>
+    </div>   
+    
+    <div class="card">
+            <a href="livros.html" >
+                <img src="https://i.pinimg.com/736x/97/39/24/973924ab9eb44ef5e3d4f1dc9e5b8e64.jpg" alt="imagem 2" width="150">
+            <div class="texto-hover">Empoderamento feminino nos desenhos</div>
+            </a>
+    </div>
+        
+    <div class="card">
+            <a href="jogos.html" >
+                <img src="https://i.pinimg.com/736x/ab/93/ef/ab93ef5a7fff6ffa15745fc839372afa.jpg" alt="imagem 3" width="150">
+            <div class="texto-hover">Mundos dos jogos</div>
+            </a>
+    </div>
+    
+    <div class="card">
+            <a href="rpg.html" >
+                <img src="https://i.pinimg.com/1200x/63/47/b1/6347b10470523b006aea345c12905b97.jpg" alt="imagem 4" width="150">
+            <div class="texto-hover">RPG</div>
+            </a>
+    </div>
+    
+    <div class="card">
+            <a href="filmes.html" >
+                <img src="https://i.pinimg.com/736x/92/80/50/9280502900cb947635bc47d012b6a01c.jpg" alt="imagem 5" width="150">
+            <div class="texto-hover">Ramo dos filmes</div>
+            </a>
+    </div>
+    
+    <div class="card">
+            <a href="pop.html" >
+                <img src="https://i.pinimg.com/736x/de/8f/ee/de8fee0a76a97dda00148ee85dfee839.jpg" alt="imagem 6" width="150">
+            <div class="texto-hover">Divas do pop</div>
+            </a>
+    </div>
+</div> 
+
+<script>
+  const carrossel = document.querySelector('.carrossel');
+  const imagens = document.querySelectorAll('.carrossel img');
+  const total = imagens.length;
+  let index = 0;
+
+  function slide() {
+    index++;
+    if(index >= total) index = 0;  // volta para a primeira
+    carrossel.style.transform = `translateX(-${index * 100}%)`; // move horizontalmente
+  }
+
+  setInterval(slide, 3000); // troca a cada 3 segundos
+</script>
+
+    
+</body>
+</html>
