@@ -3,9 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>anime</title>
+<style>
+    body{
+        background-image: url('img/anime.png');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    h1{
+        color: aliceblue;
+        position: center;
+    }
+    p{
+        color: aliceblue;
+        position: relative;
+    }
+</style>
 </head>
+
 <body>
-    <p>animes</p>
+    <header>
+        <h1>Anime</h1>
+    </header>
+    <p>O protragonismo das mulheres dentro do mundos dos animes vai muito além da sensualidade <br>
+        ou jeito meigo de ser . Aqui vc vai ver as protagonistas mais marcantes e suas histórias <br>
+        que vai muito alem de um rostinho bonito!
+    </p>
+    <ul>
+        <li onclick="carregarInformação('Diario de ums apotecaria')">Diário de uma Apotecária</li>
+        <li onclick="carregarInformação('Dandadan')">Dandadan</li>
+        <li onclick="carregarInformação('Damon Slayer')">Damon Slayer</li>
+        <li onclick="carregarInformação('Ataque ao titan')">Ataque ao titan</li>
+        <li onclick="carregarInformação('Sailor Moon')">Sailor Moon</li>
+        <li onclick="carregarInformação('Nana')">Nana</li>
+        <li onclick="carregarInformação('Spy x family ')">Spy x family</li>
+        <li onclick="carregarInformação('Naruto')">Naruto</li>
+    </ul>
+    <div id="detalhes"></div>
+
+    <script>
+        async function carregarInformação(infromacao){
+            try{
+                document.getElementById("detalhes").innerHTML = "Vamos lá para a história..."
+                await new Promise(resolve =>setTimeout(resolve,3000))
+                let mensagem = {
+                    'Diario de ums apotecaria':"O anime acompanha uma jovem apotecária que cria poções e remédios em sua loja mágica. Cada episódio mostra ela experimentando ingredientes, aperfeiçoando suas fórmulas e ajudando clientes com problemas físicos e mágicos. A história mistura rotina do dia a dia, magia prática e pequenos mistérios, destacando o cuidado, a paciência e a criatividade necessários para dominar a arte da apotecaria."
+                }
+            }
+           catch(erro){
+            document.getElementById("detalhes").innerHTML = "Erro" + erro.mensage;
+        }
+        
+        }
 </body>
 </html>

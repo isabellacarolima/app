@@ -3,27 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Geek Girls</title>
+    <title>Nerd Girls</title>
     <style>
-        .container{
-            width: 190px;
-            height: 140px;
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background-image: url('img/girls.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+  }
+
+  header {
+    margin: 20px 0;
+  }
+        .wrapper{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+        }
+        /*container cardes*/
+        .card{
+            width: 250px;
+            height: 180px;
             padding: none;
-            border: 10px solid #ccc;
+            border: 10px solid #4e2b9e;
             border-radius: 8px;
             box-shadow: 2px 2px 5px rgba(0,0 ,0, 0.1);
             text-align: center;
-            margin: 20px;
-            transition: tranform 0.3s ease; box-shadow: 0.3s ease;
+            margin: auto;
+            transition: transform 0.3s ease; box-shadow: 0.3s ease;
             overflow: hidden;
             position: relative;
-            cursor: pointer;
+            cursor: auto;
+            justify-content: center;
+            
+            
         }
-        .container:hover {
+        .card:hover {
             transform: scale(1.1);
             box-shadow: 4px 4px 12px rgba(0,0 ,0, 0.2);
         }
-        .container img {
+        .card img {
             width: 100%;
             border-radius: 5px;
             cursor: pointer;
@@ -34,37 +61,79 @@
             left: 0;
             right: 0;
             background: rgba(0, 0, 0, 0.6);
-            color: white;
+            color:#cabbeb;
             padding: 8px 5px;
             font-size: 14px;
             opacity: 0;
             transition: opacity 0.3s ease;
             border-bottom-left-radius: 8px;
             border-bottom-right-radius: 8px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
        }
-       .container:hover .texto-hover {
+       .card:hover .texto-hover {
       opacity: 1;
        }
-         @media(max-width: 758px){
-            body{ font-size: 28px; padding-top: 50px;}
-            button{ font-size: 16px; padding: 18px;}
-            .container{width: 80%;}
-        }
-
+       h1{
+        font-family:Georgia, 'Times New Roman', Times, serif;
+        color:#d9c6ff
+       }
+    
     </style>
 </head>
 
 <body>
+
+<!----cards-->
     <header>
-        <h1>Geek Girls</h1>
-    </header>
-    <div class="container">
+        <h1>Nerd Girls</h1>    
+</header>
+    
+<div class="wrapper">
+    <div class="card">
             <a href="anime.html" >
-                <img src="https://i.pinimg.com/736x/68/77/99/687799403c4e2893ab43be2008471b27.jpg" alt="imagem 1" width="150">
-            <div class="texto-hover">Clique para ver mais sobres os Animes</div>
+                <img src="img/anime.jpg" alt="imagem 1" width="150">
+            <div class="texto-hover">Animes e suas protagonistas</div>
             </a>
     </div>   
+    
+    <div class="card">
+            <a href="livros.html" >
+                <img src="img/hq.jpg" alt="imagem 2" width="150">
+            <div class="texto-hover">Empoderamento feminino nos desenhos</div>
+            </a>
+    </div>
+        
+    <div class="card">
+            <a href="jogos.html" >
+                <img src="img/jogos.jpg" alt="imagem 3" width="150">
+            <div class="texto-hover">Mundos dos jogos</div>
+            </a>
+    </div>
+    
+    <div class="card">
+            <a href="rpg.html" >
+                <img src="img/rpg.jpg" alt="imagem 4" width="150">
+            <div class="texto-hover">RPG</div>
+            </a>
+    </div>
+    
+    <div class="card">
+            <a href="filmes.html" >
+                <img src="img/filmes.jpg" alt="imagem 5" width="150">
+            <div class="texto-hover">Ramo dos filmes</div>
+            </a>
+    </div>
+    
+    <div class="card">
+            <a href="pop.html" >
+                <img src="img/pop.jpg" alt="imagem 6" width="150">
+            <div class="texto-hover">Divas do pop</div>
+            </a>
+    </div>
+</div> 
+
+
 
     
 </body>
-</html>
+</html>jpg
