@@ -3,9 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>animes</title>
+    <style>
+        body{
+            background-color: rgb(34, 9, 126);
+            font-family:Georgia, 'Times New Roman', Times, serif ;
+        }
+        .container{
+            background-color: rgb(204, 230, 255);
+            text-align: center;
+            padding: 30px;
+            max-width: 800px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            color:rgb(9, 51, 88);
+        }
+        
+        h1, h2 {
+            color: #4d328b;
+        }
+
+        ul {
+            list-style: none; /* remove as bolinhas da lista */
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        li {
+            background-color: #f3f0ff;
+            border: 2px solid #4e2b9e;
+            border-radius: 10px;
+            padding: 15px 20px;
+            width: 200px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: bold;
+        }
+
+        li:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            background-color: #e8e0ff;
+        }
+        .resumo {
+        margin-top: 10px;
+        padding: 10px;
+        border: 1px solid #4e2b9e;
+        border-radius: 8px;
+        background-color: #fff;
+        color: #093358;
+        text-align: justify;
+        font-weight: normal;
+        display: none; /* começa escondido */
+        }
+    </style>
 </head>
 <body>
-    <p>animes</p>
+    <div class="container">
+        <h1>Animes</h1>
+        <p>O mundo dos animes é bem diverso e cheio de protagonistas . Elas vão muito alem da sensualização ou meninas em busca do amor. Elas são impoderadas e cheias de determinação , se tonando grandes rainhas , guerreiras e lutadoras.</p>
+        <h2>Aqui estão alguns</h2>
+        <ul>
+            <li onclick="carregar(this,'Diario de uma Apotecaria')">Diário de uma Apotecaria
+                <div class="resumo"></div>
+            </li>
+            <li onclick="carregar(this,'Violet Evergarden')">Violet Evergarden
+                 <div class="resumo"></div>
+            </li>
+            <li onclick="carregar(this,'Sailor Moon')">Sailor Moon
+                 <div class="resumo"></div>
+            </li>
+            <li onclick="carregar(this,'Demon Slayer')">Demon Slayer
+                 <div class="resumo"></div>
+            </li>
+            <li onclick="carregar(this,'Dandadan')">Dandadan
+                 <div class="resumo"></div>
+            </li>
+            <li onclick="carregar(this,'Attack on titan')">Attack on titan
+                 <div class="resumo"></div>
+            </li>
+        </ul>
+        <div id="detalhes">Clique para ver mais</div>
+    </div>
+    <script>
+        async function carregar( elemento, anime) {
+            // Primeiro, esconda todos os resumos
+    document.querySelectorAll('.resumo').forEach(div => div.style.display = 'none');
+
+    try {
+        const resumoDiv = elemento.querySelector(".resumo");
+        resumoDiv.style.display = "block"; // mostra apenas o clique atual
+        resumoDiv.innerHTML = "Carregando...";
+        await new Promise(resolve => setTimeout(resolve, 1000));
+           
+                let mensagem = {
+                    'Diario de uma Apotecaria':"O Diário de uma Apotecaria conta a história da Maomao , uma jovem apotecaria que foi vendida para o palácio real. La ela enfrenta trabalhos , descobertas e investigações . Maomao não é apenas uma apotecaria , mas sim uma referência de que as meninas vão além da dalicadeza .",
+                    
+                    'Violet Evergarden': " Ela perdeu os braços em um combate e recebeu braços mecanicos e começa a ser uma datilógrafa. embusca de saber o real significado de Eu te amo. Essas foram as últimas palavras proferida pelo homem que a adotou. Violet Evergarden é um verdadeiro simbolo de superação e determinação",
+
+                    'Sailor Moon':"Sailor Moon conta a história de Usagi Tsukino, uma adolescente desastrada que descobre que é a guerreira mágica Sailor Moon. Guiada pela gata falante Luna, Usagi precisa encontrar suas amigas, as outras Sailor Guardians, e usá-las para proteger a Terra de ameaças malignas, ao mesmo tempo que busca a princesa lunar e o Cristal de Prata",
+
+                    'Demon Slayer':"Demon Slayer mostra Tanjiro lutando contra demônios para salvar sua irmã Nezuko, que virou um deles. As caçadoras mulheres se destacam por sua força e sensibilidade: Nezuko protege os humanos mesmo sendo demônio, Shinobu usa veneno e inteligência nas batalhas, e Mitsuri mostra que amor e poder podem andar juntos. Elas representam coragem e determinação feminina em um mundo de lutas intensas.",
+                    
+                    'Dandadan':"Dandadan acompanha Momo Ayase e seu amigo Okarun enfrentando fantasmas e alienígenas. Momo é corajosa e determinada, enquanto sua avó, Seiko, é sábia e protetora, ajudando nas batalhas sobrenaturais. Ambas mostram força, inteligência e intuição feminina em meio ao caos.",
+                    
+                    'Attack on titan':"Attack on Titan mostra a luta da humanidade contra os Titãs, destacando mulheres fortes como Mikasa, leal e poderosa; Historia, corajosa e líder; e Hange, inteligente e estratégica. Elas provam que a força feminina é essencial para enfrentar qualquer desafio.",
+                };
+                
+                resumoDiv.innerHTML = mensagem[anime]|| "Anime não encontrado";
+                }catch (erro) {
+                    elemento.querySelector(".resumo").innerHTML = "Erro" + erro.menssage;
+                }
+                
+            }
+    </script>
+    
 </body>
 </html>
